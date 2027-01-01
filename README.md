@@ -1,5 +1,8 @@
 # FileSure Company Search
 
+**[Live Demo](https://filesure-web.vercel.app/)**
+
+
 A responsive React and TypeScript application for searching **600 fictional Indian company records** by:
 
 - Registered name
@@ -71,7 +74,7 @@ Common terms such as `Private`, `Limited`, and `India` do not count as distincti
 
 The latest local run passed **29 correctness tests**.
 
-Across **1,696 generated single-edit queries**, the intended company appeared in the top five results in all 1,696 cases. This measures top-five retrieval for this test set, not first-result accuracy or false-positive rate.
+Across 1,696 generated queries, the intended registered name appeared in the top five results in every case. Of these, 1,631 contained actual spelling changes. All 1,631 were successfully retrieved within the top five.
 
 Local Node.js timings use three warmup runs and 20 measured samples:
 
