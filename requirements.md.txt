@@ -1,0 +1,74 @@
+# FileSure – Company Search
+
+## Background
+
+FileSure holds the official records of Indian companies and LLPs,
+including master data, directors, financials, filings and original
+MCA documents.
+
+People rarely type a company's name the way it's registered.
+
+## Objective
+
+Build a company search page over the provided dataset of
+600 fictional companies that helps users find the right company
+even when their search input is imperfect.
+
+## Dataset
+
+- File: companies.csv
+- Total records: 600
+- Use the provided dataset as the source of truth.
+
+## Functional Requirements
+
+1. Search companies by their registered name.
+2. Search companies by their previous name.
+3. Search companies by their company number.
+4. Support spelling mistakes while searching.
+5. Display enough information to distinguish similar companies.
+6. Filter companies by state.
+7. Filter companies by status.
+8. Clearly communicate when no results are found and suggest
+   what the user can try next.
+
+## UI/UX Requirements
+
+The application should be designed as if it were going live
+on filesure.in tomorrow.
+
+Target users:
+- Chartered Accountants
+- Lawyers
+- Business owners
+
+The application should have:
+
+- A clear and intuitive first-time user experience.
+- Professional layout, typography, spacing and colours.
+- Responsive design for mobile and desktop.
+- Appropriate handling of empty search inputs.
+- Appropriate handling of incorrect search inputs.
+- Appropriate handling of very long search inputs.
+
+## Technical Requirements
+
+- The application must be deployed publicly.
+- It must be accessible without authentication.
+- Any free hosting platform can be used.
+- All source code must be available in a public GitHub repository.
+- There is no prescribed technology stack.
+
+
+## Evaluation Focus
+
+- Search accuracy for misspelled names.
+- Search accuracy for previous company names.
+- Handling companies with very similar names.
+- Ease of use for first-time visitors.
+- Quality of design across different screen sizes.
+- Quality of AI-assisted development.
+- Ability to identify and correct AI-generated mistakes.
+- Ability to explain architectural and implementation decisions.
+- Ability to modify the application during a live interview.
+
