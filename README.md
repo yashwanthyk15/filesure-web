@@ -1,44 +1,91 @@
-FileSure Company Search
-Search 600 fictional Indian company records by registered name, previous name or Corporate Identification Number (CIN). Filter by state and status, or leave the search box empty to browse all records.
+# FileSure Company Search
 
-Why the CIN matters — Five companies share the name Manthan Logistics Private Limited. Two of them are active in Telangana. Their incorporation dates and CINs distinguish them even after both filters are applied. The app keeps each CIN as a separate result and lets you copy it directly.
-Try these searches
-Query	What to look for
-Indrayani Healthcare Private Limited	Two current-name matches appear first, followed by two companies that previously used that name.
-Everlne Fods	Quillon Agro India Private Limited appears with its former name, Everline Foods Pvt Ltd.
-ManthanLogistics	Seven records match despite the missing space.
-U48131KA2018PTC181653	The app labels the CIN ending in 181652 as an approximate match.
-181652	The same company appears with a partial CIN match.
-Empty query, Karnataka, Active	35 companies across two pages, with 20 on the first page.
-Run locally
-Install Node.js and npm. From the project directory, run
+A responsive React and TypeScript application for searching **600 fictional Indian company records** by:
+
+- Registered name
+- Previous name
+- Corporate Identification Number (CIN)
+
+It also supports state/status filtering and browsing the complete dataset.
+
+## Quick start
+
+Requirements: Node.js and npm.
+
+```bash
 npm install
 npm run dev
-Open the local URL printed by Vite. No backend, database or API key is required.
-How search works
-The app uses React, TypeScript, Vite and Tailwind CSS. The search logic runs independently of React so Vitest can check rankings directly against the [original CSV](public/data/companies.csv).
-1. Load once. Papa Parse reads the CSV. The app validates each row and prepares searchable versions of current and former names while preserving their original spelling for display.
-2. Filter and match. State and status narrow the candidates. Name matching handles abbreviations, word order, missing spaces and spelling errors. Only queries that resemble CINs trigger approximate identifier comparisons.
-3. Rank and explain. Exact registered names outrank exact previous names. Results show why a former name or approximate CIN matched. A six-digit suffix must match exactly and is labelled as partial.
-4. Paginate. The UI counts all matching records before displaying 20 per page. Desktop tables and mobile cards show the CIN, state, status, incorporation date and paid-up capital.
-Handling short typos
-A strict threshold originally missed Everline Aro because Agro had lost one letter. The search now allows a one-edit typo in a three-to-five-character word when another distinctive word matches exactly. Common terms such as Private, Limited and India cannot trigger this exception. This keeps a query like xyz gro Private Limited from matching on the legal suffix alone.
-Tests and benchmarks
-Command	Purpose
-npm test	Run the correctness tests
-npm run typecheck	Check TypeScript types
-npm run benchmark	Run the separate search benchmark
-npm run build	Create the production build
-The latest local run passed 29 correctness tests. Across 1,696 generated single-edit queries, the intended company appeared in the first five results in all 1,696 cases. This measures top-five retrieval on this specific test set. It does not measure first-result accuracy or the rate of unrelated results.
+```
 
-Local Node.js timings used three warmup runs and 20 measured samples per category.
-Query type	Mean	95th percentile
-Exact name	0.020 ms	0.031 ms
-CIN	0.017 ms	0.024 ms
-Misspelled name	34.882 ms	45.734 ms
-Unrelated query	28.990 ms	33.849 ms
-These timings cover the search engine only. Browser rendering and device performance can affect the time a user experiences.
-Limits
-- Queries longer than 200 characters receive a prompt to shorten the input.
-- Similar names can produce several plausible matches. Verify the full CIN before choosing a company.
-- The browser loads the entire sample CSV. A registry with millions of records would need a different indexing and delivery strategy.
+Open the local URL printed by Vite. No backend, database, or API key is required.
+
+## Try these searches
+
+| Query | Expected behavior |
+|---|---|
+| `Indrayani Healthcare Private Limited` | Exact current-name matches appear before previous-name matches |
+| `Everlne Fods` | Finds `Quillon Agro India Private Limited` and its former name |
+| `ManthanLogistics` | Matches despite the missing space |
+| `U48131KA2018PTC181653` | Offers the `181652` CIN as an approximate match |
+| `181652` | Matches the same CIN as a partial suffix |
+| Empty search + Karnataka + Active | Returns 35 companies |
+
+> Five companies share the name `Manthan Logistics Private Limited`. CIN, state, status, and incorporation date help distinguish identical or similar names.
+
+## How it works
+
+1. **Load once**
+   - Papa Parse reads [public/data/companies.csv](public/data/companies.csv).
+   - Rows are validated and indexed without changing the displayed source values.
+
+2. **Filter and match**
+   - State and status filters narrow the candidate set.
+   - Name matching supports abbreviations, word-order differences, missing spaces, and spelling mistakes.
+   - Approximate CIN comparisons run only for CIN-shaped queries.
+
+3. **Rank and explain**
+   - Exact registered names outrank exact previous names.
+   - Previous-name and approximate-CIN matches are labelled in the UI.
+   - Six-digit CIN suffix searches are explicitly marked as partial matches.
+
+4. **Paginate**
+   - All matching records are counted before showing 20 results per page.
+   - Desktop uses a table; mobile and tablet use cards.
+
+## Short typo handling
+
+A one-edit typo is allowed in a 3–5 character word only when another distinctive word matches exactly.
+
+Common terms such as `Private`, `Limited`, and `India` do not count as distinctive matches. This avoids broad matches for queries such as `xyz gro Private Limited`.
+
+## Commands
+
+| Command | Purpose |
+|---|---|
+| `npm test` | Run correctness tests |
+| `npm run typecheck` | Check TypeScript types |
+| `npm run benchmark` | Run the separate search benchmark |
+| `npm run build` | Create a production build |
+
+## Benchmark summary
+
+The latest local run passed **29 correctness tests**.
+
+Across **1,696 generated single-edit queries**, the intended company appeared in the top five results in all 1,696 cases. This measures top-five retrieval for this test set, not first-result accuracy or false-positive rate.
+
+Local Node.js timings use three warmup runs and 20 measured samples:
+
+| Query type | Average | p95 |
+|---|---:|---:|
+| Exact name | 0.020 ms | 0.031 ms |
+| CIN | 0.017 ms | 0.024 ms |
+| Misspelled name | 34.882 ms | 45.734 ms |
+| Unrelated query | 28.990 ms | 33.849 ms |
+
+These timings measure the search engine only. Browser rendering and device performance may differ.
+
+## Limitations
+
+- Queries over 200 characters are rejected with a prompt to shorten the input.
+- Similar names can produce several plausible matches; verify the full CIN before choosing a company.
+- The browser loads the complete sample CSV. A production registry with millions of records would require a different indexing and delivery strategy.
